@@ -41,7 +41,8 @@ _LEAD_PATTERNS: list[tuple[str, re.Pattern[str]]] = [
         re.compile(
             r"\b(pricing|price|quote|demo|proposal|interested in|hire|contract|"
             r"partnership|timeline|cost|budget|implement|onboard|book a call|"
-            r"schedule a call|meeting|consult)\b",
+            r"schedule a call|meeting|consult|"
+            r"angebot|preis|kosten|kostet|termin|beratung|vertrag)\b",
             re.IGNORECASE,
         ),
     ),
