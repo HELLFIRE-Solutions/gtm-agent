@@ -1,8 +1,8 @@
 """Minimal HTTP endpoint for the hellfiresol.com chat widget.
 
 Stdlib http.server, not a framework — this is one POST route and a health
-check, and the shared session-02 droplet is resource-constrained (1 vCPU,
-~1.9GB shared with TETA+PI, see STATE.md). Every submission is classified
+check, and the host is shared and resource-constrained (1 vCPU, ~1.9GB
+RAM). Every submission is classified
 (gtm_agent.inbox.classifier) and written for real to internal-db's
 marketing.chat_inquiries (gtm_agent.inbox.db) — nothing here fakes a reply
 or drops a message on the floor.

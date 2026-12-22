@@ -8,7 +8,7 @@ Status: decided in this session (2026-07-20). Supersedes the "open questions" li
 
 Rationale:
 - The Stage 1 pipeline is a mostly linear pipeline with one real branch point (human approval before send), not an open-ended graph: `ingest leads → qualify → draft outreach → [human approval] → send → track reply → log to CRM`. LangGraph's value is managing complex branching/cyclic graphs; that complexity isn't here yet.
-- HELLFIRE's shared droplet is resource-constrained (1 vCPU / ~1.9GB RAM, shared with TETA+PI — see `STATE.md`). LangGraph pulls in a heavier dependency tree (langgraph, langchain-core, checkpointers) for no functional gain at this stage.
+- The host is shared and resource-constrained (1 vCPU / ~1.9GB RAM). LangGraph pulls in a heavier dependency tree (langgraph, langchain-core, checkpointers) for no functional gain at this stage.
 - Dogfoods the same stack HELLFIRE sells (Claude API / Anthropic SDK), consistent with the "our own tool is a live example of what we sell" positioning for this module.
 - The Anthropic Python SDK's `client.beta.messages.tool_runner()` (see `shared/tool-use-concepts.md` in the claude-api skill) already handles the agentic loop (qualify → decide → draft) without hand-rolling a `while` loop, while staying a thin dependency.
 

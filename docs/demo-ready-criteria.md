@@ -16,7 +16,7 @@ Stage 1 is demo-ready when the agent, running against a real (small, manually-cu
 
 ## Known blocker before criterion 7–8 can run live
 
-Real sending needs a **verified sending domain** (SPF/DKIM/DMARC configured) and SMTP credentials. `hellfire.dev` is expected to be purchased 2026-07-21 (per `STATE.md`) — this blocks live email sending until the domain exists and DNS records are set up (session 02/03 territory). Until then, criteria 1–6 and 9 (drafting-through-HubSpot-logging, plus meeting-link generation) are fully runnable and demoable; 7–8 (live send + reply tracking) are code-complete but need the domain to actually execute end-to-end.
+Real sending needs a **verified sending domain** (SPF/DKIM/DMARC configured) and SMTP credentials. Live email sending stays blocked until such a domain exists and its DNS records are set up. Until then, criteria 1–6 and 9 (drafting-through-HubSpot-logging, plus meeting-link generation) are fully runnable and demoable; 7–8 (live send + reply tracking) are code-complete but need the domain to actually execute end-to-end.
 
 Also needs: a real HubSpot account + API token (see `docs/architecture.md` §2) — no account was created in this session since it requires Bob's sign-up.
 
