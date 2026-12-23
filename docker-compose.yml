@@ -5,9 +5,9 @@
 # can resolve the `db` container by name rather than depending on the
 # host-bound port -- see internal-db/docs/SCHEMA.md for the scoped
 # marketing_app role this connects as.
-# mem_limit/cpus: H-2 fix (shared 164.90.235.66 droplet, TETA+PI's
-# user-1001.slice caps don't reach containers on the host docker daemon --
-# see STATE.md "Session 02 (continued) -- co-tenant security findings").
+# mem_limit/cpus: explicit resource caps, because the host is shared and
+# per-user systemd slice limits don't reach containers on the host docker
+# daemon.
 # Measured actual RSS 2026-09-27: ~4-5 MiB (a stdlib HTTP server handling
 # the chat-widget inbox, no in-process cache/queue). 256m is ~50x that --
 # enough headroom for connection bursts or a slow GC day, tight enough that
